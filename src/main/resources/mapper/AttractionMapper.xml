@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- 注意 namespace 必须与 Mapper 接口全类名一致 -->
+<mapper namespace="com.chaoshan.mapper.Attraction.AttractionMapper">
+
+    <!-- 结果映射：数据库字段 → 实体类属性（驼峰自动映射） -->
+    <resultMap id="AttractionResultMap" type="com.chaoshan.entity.Attraction">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="introduce" property="introduce"/>
+        <result column="feature" property="feature"/>
+        <result column="open_time" property="openTime"/>
+        <result column="recommend" property="recommend"/>
+        <result column="is_hot" property="isHot"/>
+        <result column="photo" property="photo"/>
+    </resultMap>
+
+    <!-- 查询热门景点 -->
+    <select id="selectHotAttractions" resultMap="AttractionResultMap">
+        SELECT id, name, introduce, feature, open_time, recommend, is_hot, photo
+        FROM attraction
+        WHERE is_hot = 1
+        ORDER BY recommend DESC
+    </select>
+
+    <!-- 查询所有景点 -->
+    <select id="selectAllAttractions" resultMap="AttractionResultMap">
+        SELECT id, name, introduce, feature, open_time, recommend, is_hot, photo
+        FROM attraction
+        WHERE is_check = 1
+        ORDER BY recommend DESC
+    </select>
+
+    <!-- 按 ID 查询景点 -->
+    <select id="selectAttractionById" parameterType="java.lang.Integer" resultMap="AttractionResultMap">
+        SELECT id, name, introduce, feature, open_time, recommend, is_hot, photo
+        FROM attraction
+        WHERE id = #{id}
+    </select>
+</mapper>
+
+
+
+
+

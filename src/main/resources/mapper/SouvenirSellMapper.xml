@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chaoshan.mapper.detai.SouvenirSellMapper">
+
+    <select id="selectBySouvenirId" parameterType="java.lang.Integer" resultType="com.chaoshan.entity.SouvenirSell">
+        SELECT
+            id,
+            souvenir_id as souvenirId,
+            user_id as userId,
+            buy_time as buyTime,
+            address,
+            evaluate,
+            photo,
+            is_check as isCheck
+        FROM souvenir_sell
+        WHERE souvenir_id = #{souvenirId} AND is_check = 1
+        ORDER BY buy_time DESC
+    </select>
+
+    <!-- 插入购买记录 -->
+    <insert id="insert" parameterType="com.chaoshan.entity.SouvenirSell" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO souvenir_sell (souvenir_id, user_id, address, evaluate, photo, buy_time, is_check)
+        VALUES (#{souvenirId}, #{userId}, #{address}, #{evaluate}, #{photo}, NOW(), 0)
+    </insert>
+</mapper>
+
+
+
+

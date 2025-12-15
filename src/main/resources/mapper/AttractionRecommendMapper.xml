@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chaoshan.mapper.detai.AttractionRecommendMapper">
+    <!-- 定义结果映射，关联User实体 -->
+    <resultMap id="AttractionRecommendResultMap" type="com.chaoshan.entity.AttractionRecommend">
+        <id column="id" property="id"/>
+        <result column="attraction_id" property="attractionId"/>
+        <result column="user_id" property="userId"/>
+        <result column="address" property="address"/>
+        <result column="photo" property="photo"/>
+        <result column="near_area" property="nearArea"/>
+        <result column="reason" property="reason"/>
+        <result column="create_time" property="createTime"/>
+        <!-- 关联User实体 -->
+        <association property="user" javaType="com.chaoshan.entity.User">
+            <id column="u_id" property="id"/>
+            <result column="username" property="username"/>
+            <result column="avatar" property="avatar"/>
+        </association>
+    </resultMap>
+
+    <select id="selectByAttractionId" parameterType="java.lang.Integer" resultMap="AttractionRecommendResultMap">
+        SELECT
+            ar.*,
+            u.id as u_id,
+            u.avatar,
+            u.username
+        FROM attraction_recommend ar
+                 LEFT JOIN user u ON ar.user_id = u.id
+        WHERE ar.attraction_id = #{attractionId}
+        ORDER BY ar.create_time DESC
+    </select>
+</mapper>

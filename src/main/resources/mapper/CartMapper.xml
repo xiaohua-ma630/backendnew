@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chaoshan.mapper.cart.CartMapper">
+
+    <!-- 根据用户ID查询购物车列表 -->
+    <select id="selectByUserId" parameterType="java.lang.Integer" resultType="com.chaoshan.entity.Cart">
+        SELECT
+            id,
+            user_id as userId,
+            souvenir_id as souvenirId,
+            quantity,
+            create_time as createTime,
+            update_time as updateTime
+        FROM cart
+        WHERE user_id = #{userId}
+        ORDER BY create_time DESC
+    </select>
+
+    <!-- 根据ID查询购物车项 -->
+    <select id="selectById" parameterType="java.lang.Integer" resultType="com.chaoshan.entity.Cart">
+        SELECT
+            id,
+            user_id as userId,
+            souvenir_id as souvenirId,
+            quantity,
+            create_time as createTime,
+            update_time as updateTime
+        FROM cart
+        WHERE id = #{id}
+    </select>
+
+    <!-- 根据用户ID和周边ID查询购物车项 -->
+    <select id="selectByUserIdAndSouvenirId" resultType="com.chaoshan.entity.Cart">
+        SELECT
+            id,
+            user_id as userId,
+            souvenir_id as souvenirId,
+            quantity,
+            create_time as createTime,
+            update_time as updateTime
+        FROM cart
+        WHERE user_id = #{userId} AND souvenir_id = #{souvenirId}
+        LIMIT 1
+    </select>
+
+    <!-- 插入购物车项 -->
+    <insert id="insert" parameterType="com.chaoshan.entity.Cart" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO cart (user_id, souvenir_id, quantity, create_time, update_time)
+        VALUES (#{userId}, #{souvenirId}, #{quantity}, NOW(), NOW())
+    </insert>
+
+    <!-- 更新购物车项数量 -->
+    <update id="updateQuantity">
+        UPDATE cart
+        SET quantity = #{quantity},
+            update_time = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <!-- 删除购物车项 -->
+    <delete id="deleteById" parameterType="java.lang.Integer">
+        DELETE FROM cart WHERE id = #{id}
+    </delete>
+
+    <!-- 根据用户ID删除所有购物车项 -->
+    <delete id="deleteByUserId" parameterType="java.lang.Integer">
+        DELETE FROM cart WHERE user_id = #{userId}
+    </delete>
+
+</mapper>
+

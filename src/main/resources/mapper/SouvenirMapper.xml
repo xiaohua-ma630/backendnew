@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.chaoshan.mapper.home.SouvenirMapper">
+    <!-- 查询热门周边 -->
+    <select id="selectHotSouvenirs" resultType="com.chaoshan.entity.Souvenir">
+        SELECT 
+            id, name, introduce, category, price, stock, 
+            sell_count as sellCount, create_time as createTime, photo
+        FROM souvenir
+        WHERE is_hot = 1 AND is_check = 1
+        ORDER BY sell_count DESC
+    </select>
+
+    <!-- 查询所有周边 -->
+    <select id="selectAllSouvenirs" resultType="com.chaoshan.entity.Souvenir">
+        SELECT 
+            id, name, introduce, category, price, stock, 
+            sell_count as sellCount, create_time as createTime, photo
+        FROM souvenir
+        WHERE is_check = 1
+        ORDER BY sell_count DESC
+    </select>
+
+    <!-- 按ID查询周边 -->
+    <select id="selectSouvenirById" parameterType="java.lang.Integer" resultType="com.chaoshan.entity.Souvenir">
+        SELECT 
+            id, name, introduce, category, price, stock, 
+            sell_count as sellCount, create_time as createTime, photo
+        FROM souvenir
+        WHERE id = #{id} AND is_check = 1
+    </select>
+
+    <!-- 更新库存和销量 -->
+    <update id="updateStockAndSellCount">
+        UPDATE souvenir
+        SET stock = stock - #{quantity},
+            sell_count = sell_count + #{quantity}
+        WHERE id = #{id} AND stock >= #{quantity}
+    </update>
+</mapper>
